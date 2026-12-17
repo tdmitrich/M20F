@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>M20F Takeoff Roll</title>
+    <title>N3840N Performance</title>
     <style>
       * {
         box-sizing: border-box;
@@ -330,7 +330,7 @@
   </head>
   <body>
     <div class="container">
-      <h2>M20F Takeoff Roll</h2>
+      <h2>N3840N Performance</h2>
 
       <div class="tab-containerXX">
         <div class="tabs">
@@ -341,11 +341,15 @@
             Weight & Balance
           </button>
           <button class="tab-btn" onclick="switchTab('wind')">Wind</button>
+          <button class="tab-btn" onclick="switchTab('cruise')">Cruise</button>
         </div>
         <!-----------------------------------------------
                    Calculator
         -------------------------------------------------->
         <div id="wind" class="tab-content">
+          <script>
+            document.title = "N3840N Wind";
+          </script>
           <div class="input-group">
             <label for="windDirection">Wind direction</label>
             <input
@@ -398,23 +402,6 @@
          ----------------------------->
         <div id="weight-balance" class="tab-content">
           <form id="wb-form" oninput="runCalculations()">
-            <!--
-            <div class="grid-row">
-              <label for="aircraftWeight">Licensed Empty Weight</label>
-              <span class="arm-tag">43.50</span>
-              <input
-                type="number"
-                id="aircraftWeight"
-                value="1742"
-                step="0.1"
-              />
-            </div>
-            <div class="grid-row">
-              <label for="oilQuarts">Engine Oil (Quarts)</label>
-              <span class="arm-tag">-11.50</span>
-              <input type="number" id="oilQuarts" value="8" max="8" min="0" />
-            </div>
-          -->
             <div class="grid-row">
               <label for="frontSeats">Front Seats</label>
               <input type="number" id="frontSeats" value="225" />
@@ -451,12 +438,6 @@
               <span>Aircraft Operating Weight:</span>
               <span id="out-weight">0 lbs</span>
             </div>
-            <!--
-            <div class="summary-item">
-              <span>Total Flight Moment:</span>
-              <span id="out-moment">0 lb-in</span>
-            </div>
-          -->
             <div class="summary-item total">
               <span>Calculated Center of Gravity:</span>
               <span id="out-cg">0.00 in</span>
@@ -552,11 +533,67 @@
             </div>
           </div>
         </div>
+
+        <!-----------------------------------------------
+                  Cruise
+        -------------------------------------------------->
+
+        <div id="cruise" class="tab-content">
+          <div class="input-group">
+            <label for="densityAltitude">Density Altitude</label>
+            <input
+              type="number"
+              id="densityAltitude"
+              value="9500"
+              min="0"
+              max="359"
+              step="1"
+            />
+          </div>
+          <div class="input-group">
+            <label for="rpm">RPM</label>
+            <input
+              type="number"
+              id="rpm"
+              value="2500"
+              min="0"
+              max="50"
+              step="1"
+            />
+          </div>
+          <div class="input-group">
+            <label for="manifoldPressure">Manifold Pressure</label>
+            <input
+              type="number"
+              id="manifoldPressure"
+              value="21.6"
+              min="0"
+              max="36"
+              step="1"
+            />
+          </div>
+          <button class="compute-btn" onclick="runCruiseCalculations()">
+            Compute
+          </button>
+          <div class="result-row">
+            <div class="result-label">KTS</div>
+            <div class="result-value" id="kts">--</div>
+          </div>
+          <div class="result-row">
+            <div class="result-label">BHP</div>
+            <div class="result-value" id="bhp">--</div>
+          </div>
+          <div class="result-row">
+            <div class="result-label">GPH</div>
+            <div class="result-value" id="gph">--</div>
+          </div>
+        </div>
       </div>
     </div>
     <!--------------------------------------------------------------------
         SCRIPTS
     ---------------------------------------------------------------------------->
+    <script src="CruiseCalc.js"></script>
     <script>
       // Tab switching architecture
       function switchTab(tabId) {
@@ -806,6 +843,19 @@
         }
       }
 
+      function runCruiseCalculations() {
+        const alt =
+          parseFloat(document.getElementById("densityAltitude").value) || 0;
+        const rpm = parseFloat(document.getElementById("rpm").value) || 0;
+        const manifoldPressure =
+          parseFloat(document.getElementById("manifoldPressure").value) || 0;
+        //const manifoldPressure =
+        //  document.getElementById("manifoldPressure").value;
+        result = getResults(alt, rpm, manifoldPressure);
+        document.getElementById("kts").innerText = result.KTS;
+        document.getElementById("bhp").innerText = result.BHP;
+        document.getElementById("gph").innerText = result.GPH;
+      }
       // Initial load evaluation calculation execution
       window.onload = runCalculations;
     </script>
