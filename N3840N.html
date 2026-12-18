@@ -576,7 +576,7 @@
             Compute
           </button>
           <div class="result-row">
-            <div class="result-label">KTS</div>
+            <div class="result-label">KIAS</div>
             <div class="result-value" id="kts">--</div>
           </div>
           <div class="result-row">
@@ -857,7 +857,7 @@
         //  document.getElementById("manifoldPressure").value;
         result = getResults(alt, rpm, manifoldPressure);
         document.getElementById("kts").innerText = result.KTS;
-        document.getElementById("mph").innerText = parseInt(result.KTS * 1.15);
+        document.getElementById("kts").innerText = result.KTS * 1.15;
         document.getElementById("bhp").innerText = result.BHP;
         document.getElementById("gph").innerText = result.GPH;
       }
