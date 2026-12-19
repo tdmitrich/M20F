@@ -134,15 +134,15 @@ console.log("7,500 DA:", result1);
 */
 function getResults(targetAlt, targetRpm, targetMp) {
   r105 = interpolatePerformance(performanceTable105, targetRpm, targetMp);
-  console.log("10,500 DA: ", r105);
+  console.log("10,000 DA: ", r105);
   r75 = interpolatePerformance(performanceTable75, targetRpm, targetMp);
   console.log("7,500 DA: ", r75);
 
   if (targetAlt < 7500) alt = 7500;
-  if (targetAlt > 10500) alt = 10500;
+  if (targetAlt > 10000) alt = 10000;
 
-  x = 10500 - 7500;
-  y = (targetAlt - 7500) / 7500;
+  x = 10000 - 7500;
+  y = (targetAlt - 7500) / x;
 
   xBHP = r105.BHP - r75.BHP;
   yBHP = r75.BHP + xBHP * y;

@@ -856,8 +856,10 @@
         //const manifoldPressure =
         //  document.getElementById("manifoldPressure").value;
         result = getResults(alt, rpm, manifoldPressure);
-        document.getElementById("kts").innerText = parseInt(result.KTS);
-        document.getElementById("mph").innerText = parseInt(result.KTS * 1.15);
+        document.getElementById("kts").innerText = Math.round(result.KTS);
+        document.getElementById("mph").innerText = Math.round(
+          result.KTS * 1.15,
+        );
         document.getElementById("bhp").innerText = result.BHP;
         document.getElementById("gph").innerText = result.GPH;
       }
